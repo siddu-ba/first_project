@@ -1,0 +1,51 @@
+import time
+import sys
+
+def typewriter_effect(text, delay=0.03):
+    """Outputs text one character at a time for a retro terminal feel."""
+    for char in text:
+        sys.stdout.write(char)
+        sys.stdout.flush()
+        time.sleep(delay)
+    print("\n")
+
+def display_menu():
+    print("Select a milestone to load:")
+    print("1. The Spark")
+    print("2. The Architecture Era")
+    print("3. The Impact Phase")
+    print("4. Exit")
+    return input("> ")
+
+def run_journey():
+    typewriter_effect("Initializing Developer Profile...", 0.05)
+    time.sleep(0.5)
+    typewriter_effect("Welcome to my coding journey.")
+    
+    while True:
+        choice = display_menu()
+        
+        if choice == '1':
+            typewriter_effect("\n--- Phase 1: The Spark ---")
+            typewriter_effect("It started with a curiosity about how things worked behind the screen.")
+            typewriter_effect("Writing those first few lines of Python felt like unlocking a new language.")
+            
+        elif choice == '2':
+            typewriter_effect("\n--- Phase 2: The Architecture Era ---")
+            typewriter_effect("Things got modular. I moved past single-file scripts and started structuring real applications.")
+            typewriter_effect("Building a classic snake game was a turning point—splitting logic across main.py, snake.py, and score_board.py taught me how interconnected code actually is.")
+            
+        elif choice == '3':
+            typewriter_effect("\n--- Phase 3: The Impact Phase ---")
+            typewriter_effect("Code isn't just about syntax; it's about solving real-world problems.")
+            typewriter_effect("My current focus is channeling these skills into platforms that matter, like developing a streamlined mobile application to connect blood donors with those in need.")
+            
+        elif choice == '4':
+            typewriter_effect("\nTerminating session... See you in the commits.")
+            break
+            
+        else:
+            print("Invalid input. Please select a valid node (1-4).\n")
+
+if __name__ == "__main__":
+    run_journey()
